@@ -10,6 +10,27 @@ import { motion } from 'motion/react';
 // Mock data for the homepage
 export const PUBLICATIONS = [
   {
+    authors: "Haoran Bian, Ruihui Xu*, Chaoqun Huang*, Mingjie Cai",
+    title: "SE-MGFPR: Symmetric-entropy-guided multi-granularity fuzzy similarity fusion for PageRank-based outlier detection",
+    venue: "International Journal of Approximate Reasoning",
+    year: "2027",
+    onlineDate: "2026-11-17",
+    doi: "10.1016/j.ijar.2026.109878",
+    opensource: false,
+    volume: "201",
+    pages: "109878",
+    bib: `@article{bian2027semgfpr,
+      title={{SE-MGFPR}: Symmetric-entropy-guided multi-granularity fuzzy similarity fusion for {PageRank}-based outlier detection},
+      author={Bian, Haoran and Xu, Ruihui and Huang, Chaoqun and Cai, Mingjie},
+      journal={International Journal of Approximate Reasoning},
+      volume={201},
+      pages={109878},
+      year={2027},
+      publisher={Elsevier},
+      doi={10.1016/j.ijar.2026.109878}
+    }`
+  },
+  {
     authors: "Liangzhou Chen, Mingjie Cai*, Chaoqun Huang",
     title: "Contrastive label enhancement-based multi-label feature selection",
     venue: "Pattern Recognition",
@@ -47,6 +68,25 @@ export const PUBLICATIONS = [
       pages={124102},
       year={2027},
       publisher={Elsevier}
+    }`
+  },
+  {
+    authors: "Bin Yu*, Mengyuan Jin, Mingjie Cai*",
+    title: "Density adaptive clustering via feature reconstructed information granules",
+    venue: "IEEE Transactions on Knowledge and Data Engineering",
+    year: "2026",
+    onlineDate: "2026-11-19",
+    doi: "10.1109/TKDE.2026.3755883",
+    opensource: false,
+    pages: "1-14",
+    bib: `@article{yu2026density,
+      title={Density adaptive clustering via feature reconstructed information granules},
+      author={Yu, Bin and Jin, Mengyuan and Cai, Mingjie},
+      journal={IEEE Transactions on Knowledge and Data Engineering},
+      pages={1--14},
+      year={2026},
+      publisher={IEEE},
+      doi={10.1109/TKDE.2026.3755883}
     }`
   },
   {
