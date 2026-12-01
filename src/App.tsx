@@ -644,7 +644,7 @@ export const PUBLICATIONS = [
         }`
   },
   {
-    authors: "Bin Yu, Zheng Zijian, Mingjie Cai*, Witold Pedrycz, Zeshui Xu",
+    authors: "Bin Yu, Zijian Zheng, Mingjie Cai*, Witold Pedrycz, Zeshui Xu",
     title: "CBCG: A clustering algorithm based on bidirectional conical information granularity",
     venue: "IEEE Transactions on Fuzzy Systems",
     year:"2024",
