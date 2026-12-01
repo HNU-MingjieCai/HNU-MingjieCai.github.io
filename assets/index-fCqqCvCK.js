@@ -330,7 +330,7 @@ Error generating stack: `+i.message+`
           pages={109149},
           year={2024},
           publisher={Elsevier}
-        }`},{authors:"Bin Yu, Zheng Zijian, Mingjie Cai*, Witold Pedrycz, Zeshui Xu",title:"CBCG: A clustering algorithm based on bidirectional conical information granularity",venue:"IEEE Transactions on Fuzzy Systems",year:"2024",date:"2024-05-01",onlineDate:"2024-05-07",doi:"10.1109/TFUZZ.2024.3397808",opensource:!1,volume:"32",recivetime:"2023-10-10",publishtime:"2024-05-01",pages:"4388-4400",bib:`@article{yu2024cbcg,
+        }`},{authors:"Bin Yu, Zijian Zheng, Mingjie Cai*, Witold Pedrycz, Zeshui Xu",title:"CBCG: A clustering algorithm based on bidirectional conical information granularity",venue:"IEEE Transactions on Fuzzy Systems",year:"2024",date:"2024-05-01",onlineDate:"2024-05-07",doi:"10.1109/TFUZZ.2024.3397808",opensource:!1,volume:"32",recivetime:"2023-10-10",publishtime:"2024-05-01",pages:"4388-4400",bib:`@article{yu2024cbcg,
           title={CBCG: A clustering algorithm based on bidirectional conical information granularity},
           author={Yu, Bin and Zheng, Zijian and Cai, Mingjie and Pedrycz, Witold and Xu, Zeshui},
           journal={IEEE Transactions on Fuzzy Systems},
