@@ -1036,27 +1036,125 @@ export const generateBib = (pub: PublicationBibSource) => {
 }`;
 };
 
-const GROUP_MEMBERS = [
+const TEACHERS = [
   { name: "Mingjie Cai", role: "Professor", title: "Doctoral Supervisor", image: "/images/caimingjie.jpg" },
   { name: "Chaoqun Huang", role: "Assistant Professor", image: "/images/huangchaoqun.jpg" },
   { name: "Feng Xu", role: "Assistant Professor", title: "", image: "/images/xufeng.jpg" },
   { name: "Zhenhua Jia", role: "Assistant Professor", title: "", image: "/images/jiazhenhua.jpg" },
+];
+
+const PHD_STUDENTS = [
   { name: "Qiong Liu", role: "PhD student", title: "", image: "/images/liuqiong.jpg" },
   { name: "Jiaxin Zhan", role: "PhD student", title: "", image: "/images/zhanjiaxin.jpg" },
   { name: "Ruihui Xu", role: "PhD student", title: "", image: "/images/xuruihui.jpg" },
   { name: "Liangzhou Chen", role: "PhD student", title: "", image: "/images/chenliangzhou.jpg" },
   { name: "Chenxing Jia", role: "PhD student", title: "", image: "/images/jiachenxing.jpg" },
   { name: "Chutian Zhou", role: "PhD student", title: "", image: "/images/zhouchutian.jpg" },
-  { name: "Jiamei Wang", role: "Master student", title: "", image: "/images/wangjiamei.jpg" },
-  { name: "Heng Lv", role: "Master student", title: "", image: "/images/lvheng.jpg" },
-  { name: "Dongying Qi", role: "Master student", title: "", image: "/images/qidongying.jpg" },
-  { name: "Manyu Wang", role: "Master student", title: "", image: "/images/wangmanyu.jpg" },
-  { name: "Haoran Bian", role: "Master student", title: "", image: "/images/bianhaoran.jpg" },
-  { name: "Ziran Wang", role: "Master student", title: "", image: "/images/wangziran.jpg" },
-  { name: "Wuchong Zhang", role: "Master student", title: "", image: "/images/zhangwuchong.jpg" },
-  { name: "Shungang Jiang", role: "Master student", title: "", image: "/images/jiangshungang.jpg" },
-  { name: "Xiaofei Liu", role: "Master student", title: "", image: "/images/liuxiaofei.jpg" },
 ];
+
+const MASTER_STUDENTS = [
+  "Jiamei Wang",
+  "Heng Lv",
+  "Dongying Qi",
+  "Manyu Wang",
+  "Haoran Bian",
+  "Ziran Wang",
+  "Wuchong Zhang",
+  "Shungang Jiang",
+  "Xiaofei Liu",
+];
+
+type PhotoMember = (typeof TEACHERS)[number] | (typeof PHD_STUDENTS)[number];
+
+const PhotoMemberCard = ({ member }: { member: PhotoMember }) => (
+  <article className="group overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-xl hover:shadow-blue-950/10">
+    <div className="aspect-[4/5] overflow-hidden bg-slate-100">
+      <img
+        src={member.image}
+        alt={member.name}
+        loading="lazy"
+        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+        referrerPolicy="no-referrer"
+      />
+    </div>
+    <div className="border-t border-slate-100 px-4 py-4 text-center">
+      <h4 className="text-sm font-bold tracking-wide text-blue-700">{member.name}</h4>
+      <p className="mt-1 text-xs font-medium text-slate-500">{member.role}</p>
+      {'title' in member && member.title && (
+        <p className="mt-0.5 text-xs text-slate-400">{member.title}</p>
+      )}
+    </div>
+  </article>
+);
+
+const MemberSectionHeading = ({ count, title }: { count?: number; title: string }) => (
+  <div className="mb-6 flex items-center gap-3 border-b border-slate-200 pb-3">
+    <span className="h-6 w-1 rounded-full bg-blue-600" aria-hidden="true" />
+    <h3 className="text-xl font-bold tracking-tight text-slate-900">{title}</h3>
+    {typeof count === 'number' && (
+      <span className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-500">
+        {count}
+      </span>
+    )}
+  </div>
+);
+
+export function GroupMembersPage() {
+  return (
+    <div className="space-y-14">
+      <section data-member-section="teachers" aria-labelledby="teachers-heading">
+        <div id="teachers-heading">
+          <MemberSectionHeading title="Teachers" count={TEACHERS.length} />
+        </div>
+        <div className="grid grid-cols-2 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
+          {TEACHERS.map(member => (
+            <div key={member.name} className="contents">
+              <PhotoMemberCard member={member} />
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section data-member-section="phd-students" aria-labelledby="phd-students-heading">
+        <div id="phd-students-heading">
+          <MemberSectionHeading title="PhD Students" count={PHD_STUDENTS.length} />
+        </div>
+        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-6">
+          {PHD_STUDENTS.map(member => (
+            <div key={member.name} className="contents">
+              <PhotoMemberCard member={member} />
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section data-member-section="master-students" aria-labelledby="master-students-heading">
+        <div id="master-students-heading">
+          <MemberSectionHeading title="Master's Students" count={MASTER_STUDENTS.length} />
+        </div>
+        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+          {MASTER_STUDENTS.map(name => (
+            <li
+              key={name}
+              className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-center text-sm font-semibold text-slate-700 transition-colors hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700"
+            >
+              {name}
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section data-member-section="alumni" aria-labelledby="alumni-heading">
+        <div id="alumni-heading">
+          <MemberSectionHeading title="Alumni" />
+        </div>
+        <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50/70 px-6 py-10 text-center">
+          <p className="text-sm font-semibold text-slate-500">Alumni information will be added soon.</p>
+        </div>
+      </section>
+    </div>
+  );
+}
 
 const NAV_ITEMS = [
   'Publications',
@@ -1246,27 +1344,7 @@ export default function App() {
           </div>
         );
       case 'Group Members':
-        return (
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-x-4 gap-y-10">
-            {GROUP_MEMBERS.map((member, i) => (
-              <div key={i} className="flex flex-col items-center text-center group">
-                <div className="w-full aspect-[3/4] mb-4 overflow-hidden rounded-sm shadow-sm border border-slate-100">
-                  <img 
-                    src={member.image} 
-                    alt={member.name} 
-                    className="w-full h-full object-cover"
-                    referrerPolicy="no-referrer"
-                  />
-                </div>
-                <h4 className="text-blue-600 font-bold text-sm mb-1 hover:underline cursor-pointer transition-colors">
-                  {member.name}
-                </h4>
-                <p className="text-slate-600 text-[11px] leading-tight">{member.role}</p>
-                {member.title && <p className="text-slate-600 text-[11px] leading-tight">{member.title}</p>}
-              </div>
-            ))}
-          </div>
-        );
+        return <GroupMembersPage />;
       default:
         return null;
     }
