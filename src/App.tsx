@@ -1036,20 +1036,63 @@ export const generateBib = (pub: PublicationBibSource) => {
 }`;
 };
 
-const TEACHERS = [
+type PhotoMember = {
+  image: string;
+  name: string;
+  profileUrl?: string;
+  role: string;
+  title?: string;
+};
+
+const TEACHERS: PhotoMember[] = [
   { name: "Mingjie Cai", role: "Professor", title: "Doctoral Supervisor", image: "/images/caimingjie.jpg" },
   { name: "Chaoqun Huang", role: "Assistant Professor", image: "/images/huangchaoqun.jpg" },
-  { name: "Feng Xu", role: "Assistant Professor", title: "", image: "/images/xufeng.jpg" },
-  { name: "Zhenhua Jia", role: "Assistant Professor", title: "", image: "/images/jiazhenhua.jpg" },
+  {
+    name: "Feng Xu",
+    role: "Assistant Professor",
+    image: "/images/xufeng.jpg",
+    profileUrl: "https://www.csust.edu.cn/stxy/info/1028/10305.htm",
+  },
+  {
+    name: "Zhenhua Jia",
+    role: "Assistant Professor",
+    image: "/images/jiazhenhua.jpg",
+    profileUrl: "https://jia-zhenhua.github.io/",
+  },
 ];
 
-const PHD_STUDENTS = [
-  { name: "Qiong Liu", role: "PhD student", title: "", image: "/images/liuqiong.jpg" },
-  { name: "Jiaxin Zhan", role: "PhD student", title: "", image: "/images/zhanjiaxin.jpg" },
-  { name: "Ruihui Xu", role: "PhD student", title: "", image: "/images/xuruihui.jpg" },
-  { name: "Liangzhou Chen", role: "PhD student", title: "", image: "/images/chenliangzhou.jpg" },
-  { name: "Chenxing Jia", role: "PhD student", title: "", image: "/images/jiachenxing.jpg" },
-  { name: "Chutian Zhou", role: "PhD student", title: "", image: "/images/zhouchutian.jpg" },
+const PHD_STUDENTS: PhotoMember[] = [
+  {
+    name: "Qiong Liu",
+    role: "PhD student",
+    image: "/images/liuqiong.jpg",
+    profileUrl: "https://liuqiong-ecjtu.github.io",
+  },
+  {
+    name: "Jiaxin Zhan",
+    role: "PhD student",
+    image: "/images/zhanjiaxin.jpg",
+    profileUrl: "https://github.com/JustinaZhan",
+  },
+  { name: "Ruihui Xu", role: "PhD student", image: "/images/xuruihui.jpg" },
+  {
+    name: "Liangzhou Chen",
+    role: "PhD student",
+    image: "/images/chenliangzhou.jpg",
+    profileUrl: "https://github.com/ChenLiangZhou0402",
+  },
+  {
+    name: "Chenxing Jia",
+    role: "PhD student",
+    image: "/images/jiachenxing.jpg",
+    profileUrl: "https://github.com/Jchenxing",
+  },
+  {
+    name: "Chutian Zhou",
+    role: "PhD student",
+    image: "/images/zhouchutian.jpg",
+    profileUrl: "https://github.com/ChuTianZhou",
+  },
 ];
 
 const MASTER_STUDENTS = [
@@ -1060,11 +1103,11 @@ const MASTER_STUDENTS = [
   "Haoran Bian",
   "Ziran Wang",
   "Wuchong Zhang",
-  "Shungang Jiang",
   "Xiaofei Liu",
+  "Zhijie Tang",
+  "Daochao Tian",
+  "Qikai Wei",
 ];
-
-type PhotoMember = (typeof TEACHERS)[number] | (typeof PHD_STUDENTS)[number];
 
 const PhotoMemberCard = ({ member }: { member: PhotoMember }) => (
   <article className="group overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-xl hover:shadow-blue-950/10">
@@ -1082,6 +1125,16 @@ const PhotoMemberCard = ({ member }: { member: PhotoMember }) => (
       <p className="mt-1 text-xs font-medium text-slate-500">{member.role}</p>
       {'title' in member && member.title && (
         <p className="mt-0.5 text-xs text-slate-400">{member.title}</p>
+      )}
+      {member.profileUrl && (
+        <a
+          href={member.profileUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-blue-600 transition-colors hover:text-blue-800 hover:underline"
+        >
+          Personal page <ExternalLink size={12} aria-hidden="true" />
+        </a>
       )}
     </div>
   </article>
