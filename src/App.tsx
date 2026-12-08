@@ -1191,7 +1191,7 @@ export function GroupMembersPage() {
         <div id="phd-students-heading">
           <MemberSectionHeading title="PhD Students" count={PHD_STUDENTS.length} />
         </div>
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-6">
+        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-5 md:grid-cols-5 md:gap-4">
           {PHD_STUDENTS.map(member => (
             <div key={member.name} className="contents">
               <PhotoMemberCard member={member} />
