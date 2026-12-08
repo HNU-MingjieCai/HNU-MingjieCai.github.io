@@ -116,13 +116,19 @@ export const PUBLICATIONS = [
     onlineDate: "2026-09-16",
     doi: "10.1109/TFUZZ.2026.3734595",
     opensource: false,
-    pages: "1-14",
+    volume: "34",
+    issue: "12",
+    month: "Dec.",
+    pages: "3890-3904",
     bib: `@article{zhan2026reinforcement,
-      title={Reinforcement learning integrated with {K}-means clustering for consensus optimization with fuzzy preference relations},
+      title={Reinforcement Learning Integrated With {K}-Means Clustering for Consensus Optimization With Fuzzy Preference Relations},
       author={Zhan, Jiaxin and Cai, Mingjie and Huang, Chaoqun},
       journal={IEEE Transactions on Fuzzy Systems},
-      pages={1--14},
+      volume={34},
+      number={12},
+      pages={3890--3904},
       year={2026},
+      month={dec},
       publisher={IEEE},
       doi={10.1109/TFUZZ.2026.3734595}
     }`
@@ -1048,6 +1054,12 @@ const TEACHERS: PhotoMember[] = [
   { name: "Mingjie Cai", role: "Professor", title: "Doctoral Supervisor", image: "/images/caimingjie.jpg" },
   { name: "Chaoqun Huang", role: "Assistant Professor", image: "/images/huangchaoqun.jpg" },
   {
+    name: "Qiong Liu",
+    role: "Assistant Professor",
+    image: "/images/liuqiong.jpg",
+    profileUrl: "https://liuqiong-ecjtu.github.io",
+  },
+  {
     name: "Feng Xu",
     role: "Assistant Professor",
     image: "/images/xufeng.jpg",
@@ -1063,18 +1075,17 @@ const TEACHERS: PhotoMember[] = [
 
 const PHD_STUDENTS: PhotoMember[] = [
   {
-    name: "Qiong Liu",
-    role: "PhD student",
-    image: "/images/liuqiong.jpg",
-    profileUrl: "https://liuqiong-ecjtu.github.io",
-  },
-  {
     name: "Jiaxin Zhan",
     role: "PhD student",
     image: "/images/zhanjiaxin.jpg",
     profileUrl: "https://github.com/JustinaZhan",
   },
-  { name: "Ruihui Xu", role: "PhD student", image: "/images/xuruihui.jpg" },
+  {
+    name: "Ruihui Xu",
+    role: "PhD student",
+    image: "/images/xuruihui.jpg",
+    profileUrl: "https://github.com/ruihuixucn",
+  },
   {
     name: "Liangzhou Chen",
     role: "PhD student",
@@ -1096,10 +1107,6 @@ const PHD_STUDENTS: PhotoMember[] = [
 ];
 
 const MASTER_STUDENTS = [
-  "Jiamei Wang",
-  "Heng Lv",
-  "Dongying Qi",
-  "Manyu Wang",
   "Haoran Bian",
   "Ziran Wang",
   "Wuchong Zhang",
@@ -1107,6 +1114,17 @@ const MASTER_STUDENTS = [
   "Zhijie Tang",
   "Daochao Tian",
   "Qikai Wei",
+];
+
+const ALUMNI = [
+  "Dan Yang",
+  "Zhishan Wu",
+  "Lu Gao",
+  "Mei Yan",
+  "Dongying Qi",
+  "Jiangyuan Wang",
+  "Heng Lv",
+  "Manyu Wang",
 ];
 
 const PhotoMemberCard = ({ member }: { member: PhotoMember }) => (
@@ -1199,11 +1217,18 @@ export function GroupMembersPage() {
 
       <section data-member-section="alumni" aria-labelledby="alumni-heading">
         <div id="alumni-heading">
-          <MemberSectionHeading title="Alumni" />
+          <MemberSectionHeading title="Alumni" count={ALUMNI.length} />
         </div>
-        <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50/70 px-6 py-10 text-center">
-          <p className="text-sm font-semibold text-slate-500">Alumni information will be added soon.</p>
-        </div>
+        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+          {ALUMNI.map(name => (
+            <li
+              key={name}
+              className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-center text-sm font-semibold text-slate-700 transition-colors hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700"
+            >
+              {name}
+            </li>
+          ))}
+        </ul>
       </section>
     </div>
   );
@@ -1325,7 +1350,7 @@ export default function App() {
                           <span className="font-bold">{highlightPublicationText(pub.authors, publicationQuery)}. </span>
                           <span>{highlightPublicationText(pub.title, publicationQuery)}, </span>
                           <span className="text-emerald-700 font-semibold">{highlightPublicationText(pub.venue, publicationQuery)}</span>
-                          <span>, {pub.volume && `${pub.volume} `}({pub.year}){pub.pages && ` ${pub.pages}`}. </span>
+                          <span>, {pub.volume && `${pub.volume}${pub.issue ? `, no. ${pub.issue}` : ""} `}({pub.month ? `${pub.month} ` : ""}{pub.year}){pub.pages && ` ${pub.pages}`}. </span>
                           <a href={pub.doi ? `https://doi.org/${pub.doi}` : ((pub as any).pdfLink || "#")} target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline font-medium ml-1">[DOI]</a>
                           <button 
                             onClick={() => copyToClipboard(generateBib(pub))}
