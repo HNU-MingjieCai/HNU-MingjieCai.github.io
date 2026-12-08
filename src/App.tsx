@@ -1120,6 +1120,7 @@ const ALUMNI = [
   "Dan Yang",
   "Zhishan Wu",
   "Lu Gao",
+  "Haichao Wang",
   "Mei Yan",
   "Dongying Qi",
   "Jiangyuan Wang",
