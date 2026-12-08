@@ -1054,12 +1054,6 @@ const TEACHERS: PhotoMember[] = [
   { name: "Mingjie Cai", role: "Professor", title: "Doctoral Supervisor", image: "/images/caimingjie.jpg" },
   { name: "Chaoqun Huang", role: "Assistant Professor", image: "/images/huangchaoqun.jpg" },
   {
-    name: "Qiong Liu",
-    role: "Assistant Professor",
-    image: "/images/liuqiong.jpg",
-    profileUrl: "https://liuqiong-ecjtu.github.io",
-  },
-  {
     name: "Feng Xu",
     role: "Assistant Professor",
     image: "/images/xufeng.jpg",
@@ -1070,6 +1064,12 @@ const TEACHERS: PhotoMember[] = [
     role: "Assistant Professor",
     image: "/images/jiazhenhua.jpg",
     profileUrl: "https://jia-zhenhua.github.io/",
+  },
+  {
+    name: "Qiong Liu",
+    role: "Assistant Professor",
+    image: "/images/liuqiong.jpg",
+    profileUrl: "https://liuqiong-ecjtu.github.io",
   },
 ];
 
@@ -1122,7 +1122,6 @@ const ALUMNI = [
   "Lu Gao",
   "Haichao Wang",
   "Mei Yan",
-  "Yangchun Yin",
   "Dongying Qi",
   "Jiangyuan Wang",
   "Heng Lv",
@@ -1352,7 +1351,7 @@ export default function App() {
                           <span className="font-bold">{highlightPublicationText(pub.authors, publicationQuery)}. </span>
                           <span>{highlightPublicationText(pub.title, publicationQuery)}, </span>
                           <span className="text-emerald-700 font-semibold">{highlightPublicationText(pub.venue, publicationQuery)}</span>
-                          <span>, {pub.volume && `${pub.volume}${pub.issue ? `, no. ${pub.issue}` : ""} `}({pub.month ? `${pub.month} ` : ""}{pub.year}){pub.pages && ` ${pub.pages}`}. </span>
+                          <span>, {pub.volume && `${pub.volume} `}({pub.year}){pub.pages && ` ${pub.pages}`}. </span>
                           <a href={pub.doi ? `https://doi.org/${pub.doi}` : ((pub as any).pdfLink || "#")} target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline font-medium ml-1">[DOI]</a>
                           <button 
                             onClick={() => copyToClipboard(generateBib(pub))}
