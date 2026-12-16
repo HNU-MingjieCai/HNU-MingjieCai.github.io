@@ -431,20 +431,23 @@ test('groups members into teachers, PhD students, master students, and alumni', 
     'Liangzhou Chen',
     'Chenxing Jia',
     'Chutian Zhou',
+    'Ziran Wang',
   ]) {
     assert.match(phdStudents, new RegExp(name));
   }
-  assert.equal((phdStudents.match(/<img /g) ?? []).length, 6);
+  assert.equal((phdStudents.match(/<img /g) ?? []).length, 7);
   assert.match(phdStudents, /src="\/images\/qigongao\.jpg"/);
   assert.match(phdStudents, /href="https:\/\/github\.com\/GongaoQi"/);
+  assert.match(phdStudents, /src="\/images\/wangziran\.jpg"/);
+  assert.match(phdStudents, /href="https:\/\/github\.com\/Ragnaros3"/);
   assert.ok(
     phdStudents.indexOf('Jiaxin Zhan') < phdStudents.indexOf('Gongao Qi') &&
       phdStudents.indexOf('Gongao Qi') < phdStudents.indexOf('Ruihui Xu'),
   );
+  assert.ok(phdStudents.indexOf('Chutian Zhou') < phdStudents.indexOf('Ziran Wang'));
 
   for (const name of [
     'Haoran Bian',
-    'Ziran Wang',
     'Wuchong Zhang',
     'Xiaofei Liu',
     'Zhijie Tang',
@@ -455,8 +458,9 @@ test('groups members into teachers, PhD students, master students, and alumni', 
   }
   assert.doesNotMatch(masterStudents, /<img /);
   assert.doesNotMatch(masterStudents, /Shungang Jiang/);
+  assert.doesNotMatch(masterStudents, /Ziran Wang/);
   assert.match(masterStudents, /<ul /);
-  assert.equal((masterStudents.match(/<li /g) ?? []).length, 7);
+  assert.equal((masterStudents.match(/<li /g) ?? []).length, 6);
 
   for (const name of [
     'Dan Yang',

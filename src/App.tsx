@@ -1115,11 +1115,16 @@ const PHD_STUDENTS: PhotoMember[] = [
     image: "/images/zhouchutian.jpg",
     profileUrl: "https://github.com/ChuTianZhou",
   },
+  {
+    name: "Ziran Wang",
+    role: "PhD student",
+    image: "/images/wangziran.jpg",
+    profileUrl: "https://github.com/Ragnaros3",
+  },
 ];
 
 const MASTER_STUDENTS = [
   "Haoran Bian",
-  "Ziran Wang",
   "Wuchong Zhang",
   "Xiaofei Liu",
   "Zhijie Tang",
