@@ -1052,7 +1052,12 @@ type PhotoMember = {
 
 const TEACHERS: PhotoMember[] = [
   { name: "Mingjie Cai", role: "Professor", title: "Doctoral Supervisor", image: "/images/caimingjie.jpg" },
-  { name: "Chaoqun Huang", role: "Assistant Professor", image: "/images/huangchaoqun.jpg" },
+  {
+    name: "Chaoqun Huang",
+    role: "Assistant Professor",
+    image: "/images/huangchaoqun.jpg",
+    profileUrl: "https://chaoqunh.github.io",
+  },
   {
     name: "Feng Xu",
     role: "Assistant Professor",
@@ -1079,6 +1084,12 @@ const PHD_STUDENTS: PhotoMember[] = [
     role: "PhD student",
     image: "/images/zhanjiaxin.jpg",
     profileUrl: "https://github.com/JustinaZhan",
+  },
+  {
+    name: "Gongao Qi",
+    role: "PhD student",
+    image: "/images/qigongao.jpg",
+    profileUrl: "https://github.com/GongaoQi",
   },
   {
     name: "Ruihui Xu",
@@ -1126,6 +1137,9 @@ const ALUMNI = [
   "Jiangyuan Wang",
   "Heng Lv",
   "Manyu Wang",
+  "Mingzhe Yan",
+  "Xufei Guo",
+  "Yizhu Li",
 ];
 
 const PhotoMemberCard = ({ member }: { member: PhotoMember }) => (

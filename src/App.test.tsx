@@ -212,7 +212,7 @@ test('renders the two newly requested IEEE early access publications', () => {
   assert.match(fuzzySystems, /Jiaxin Zhan, Mingjie Cai\*, Chaoqun Huang/);
   assert.match(fuzzySystems, /Reinforcement learning integrated with K-means clustering for consensus optimization with fuzzy preference relations/);
   assert.match(fuzzySystems, /IEEE Transactions on Fuzzy Systems/);
-  assert.match(fuzzySystems, /\(2026\) 1-14/);
+  assert.match(fuzzySystems, /34 \(2026\) 3890-3904/);
   assert.match(fuzzySystems, /Online: 2026-09-16/);
 });
 
@@ -418,14 +418,15 @@ test('groups members into teachers, PhD students, master students, and alumni', 
   const masterStudents = extractSection('master-students');
   const alumni = extractSection('alumni');
 
-  for (const name of ['Mingjie Cai', 'Chaoqun Huang', 'Feng Xu', 'Zhenhua Jia']) {
+  for (const name of ['Mingjie Cai', 'Chaoqun Huang', 'Feng Xu', 'Zhenhua Jia', 'Qiong Liu']) {
     assert.match(teachers, new RegExp(name));
   }
-  assert.equal((teachers.match(/<img /g) ?? []).length, 4);
+  assert.equal((teachers.match(/<img /g) ?? []).length, 5);
+  assert.match(teachers, /href="https:\/\/chaoqunh\.github\.io"/);
 
   for (const name of [
-    'Qiong Liu',
     'Jiaxin Zhan',
+    'Gongao Qi',
     'Ruihui Xu',
     'Liangzhou Chen',
     'Chenxing Jia',
@@ -434,24 +435,46 @@ test('groups members into teachers, PhD students, master students, and alumni', 
     assert.match(phdStudents, new RegExp(name));
   }
   assert.equal((phdStudents.match(/<img /g) ?? []).length, 6);
+  assert.match(phdStudents, /src="\/images\/qigongao\.jpg"/);
+  assert.match(phdStudents, /href="https:\/\/github\.com\/GongaoQi"/);
+  assert.ok(
+    phdStudents.indexOf('Jiaxin Zhan') < phdStudents.indexOf('Gongao Qi') &&
+      phdStudents.indexOf('Gongao Qi') < phdStudents.indexOf('Ruihui Xu'),
+  );
 
   for (const name of [
-    'Jiamei Wang',
-    'Heng Lv',
-    'Dongying Qi',
-    'Manyu Wang',
     'Haoran Bian',
     'Ziran Wang',
     'Wuchong Zhang',
-    'Shungang Jiang',
     'Xiaofei Liu',
+    'Zhijie Tang',
+    'Daochao Tian',
+    'Qikai Wei',
   ]) {
     assert.match(masterStudents, new RegExp(name));
   }
   assert.doesNotMatch(masterStudents, /<img /);
+  assert.doesNotMatch(masterStudents, /Shungang Jiang/);
   assert.match(masterStudents, /<ul /);
-  assert.equal((masterStudents.match(/<li /g) ?? []).length, 9);
+  assert.equal((masterStudents.match(/<li /g) ?? []).length, 7);
 
-  assert.match(alumni, /Alumni information will be added soon/);
+  for (const name of [
+    'Dan Yang',
+    'Zhishan Wu',
+    'Lu Gao',
+    'Haichao Wang',
+    'Mei Yan',
+    'Dongying Qi',
+    'Jiangyuan Wang',
+    'Heng Lv',
+    'Manyu Wang',
+    'Mingzhe Yan',
+    'Xufei Guo',
+    'Yizhu Li',
+  ]) {
+    assert.match(alumni, new RegExp(name));
+  }
   assert.doesNotMatch(alumni, /<img /);
+  assert.match(alumni, /<ul /);
+  assert.equal((alumni.match(/<li /g) ?? []).length, 12);
 });
