@@ -1089,7 +1089,7 @@ const PHD_STUDENTS: PhotoMember[] = [
     name: "Gongao Qi",
     role: "PhD student",
     image: "/images/qigongao.jpg",
-    profileUrl: "https://github.com/GongaoQi",
+    profileUrl: "https://tctyqga.github.io",
   },
   {
     name: "Ruihui Xu",
