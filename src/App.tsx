@@ -84,7 +84,7 @@ export const PUBLICATIONS = [
       author={Yu, Bin and Jin, Mengyuan and Cai, Mingjie},
       journal={IEEE Transactions on Knowledge and Data Engineering},
       pages={1--14},
-      year={2026},
+      year={2027},
       publisher={IEEE},
       doi={10.1109/TKDE.2026.3755883}
     }`
@@ -103,7 +103,7 @@ export const PUBLICATIONS = [
       author={Wang, Manyu and Huang, Chaoqun and Cai, Mingjie},
       journal={IEEE Transactions on Neural Networks and Learning Systems},
       pages={1--12},
-      year={2026},
+      year={2027},
       publisher={IEEE},
       doi={10.1109/TNNLS.2026.3742896}
     }`
