@@ -440,6 +440,7 @@ test('groups members into teachers, PhD students, master students, and alumni', 
   assert.match(phdStudents, /href="https:\/\/tctyqga\.github\.io"/);
   assert.match(phdStudents, /src="\/images\/wangziran\.jpg"/);
   assert.match(phdStudents, /href="https:\/\/github\.com\/Ragnaros3"/);
+  assert.match(phdStudents, /href="https:\/\/chutianzhou\.github\.io\/"/);
   assert.ok(
     phdStudents.indexOf('Jiaxin Zhan') < phdStudents.indexOf('Gongao Qi') &&
       phdStudents.indexOf('Gongao Qi') < phdStudents.indexOf('Ruihui Xu'),
