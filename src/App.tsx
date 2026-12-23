@@ -650,31 +650,6 @@ export const PUBLICATIONS = [
         }`
   },
   {
-    authors: "Bin Yu, Zijian Zheng, Mingjie Cai*, Witold Pedrycz, Zeshui Xu",
-    title: "CBCG: A clustering algorithm based on bidirectional conical information granularity",
-    venue: "IEEE Transactions on Fuzzy Systems",
-    year:"2024",
-    date:"2024-05-01",
-    onlineDate:"2024-05-07",
-    doi: "10.1109/TFUZZ.2024.3397808",
-    opensource: false, 
-    volume: "32",
-    recivetime:"2023-10-10",
-    publishtime:"2024-05-01",
-    pages: "4388-4400",
-    bib:`@article{yu2024cbcg,
-          title={CBCG: A clustering algorithm based on bidirectional conical information granularity},
-          author={Yu, Bin and Zheng, Zijian and Cai, Mingjie and Pedrycz, Witold and Xu, Zeshui},
-          journal={IEEE Transactions on Fuzzy Systems},
-          volume={32},
-          number={8},
-          pages={4388--4400},
-          year={2024},
-          publisher={IEEE}
-        }`,
-  },
-
-  {
     authors: "Zhenhua Jia, Mingjie Cai*, Qingguo Li",
     title: "DS-partial metric spaces and domain theory",
     venue: "Topology and its Applications",
@@ -699,29 +674,6 @@ export const PUBLICATIONS = [
   },
 
   {
-    authors: "Bin Yu, Zijian Zheng, Mingjie Cai*, Witold Pedrycz, Weiping Ding",
-    title: "FRCM: A fuzzy rough c-means clustering method",
-    venue: "Fuzzy Sets and Systems",
-    year: "2024",
-    date:"2024-01-06",
-    onlineDate:"2024-01-11",
-    doi: "10.1016/j.fss.2024.108860",
-    opensource: false, 
-    volume: "480",
-    recivetime:"2023-10-28",
-    publishtime:"2024-01-06",
-    pages: "108860",
-    bib:`@article{yu2024frcm,
-          title={FRCM: A fuzzy rough c-means clustering method},
-          author={Yu, Bin and Zheng, Zijian and Cai, Mingjie and Pedrycz, Witold and Ding, Weiping},
-          journal={Fuzzy Sets and Systems},
-          volume={480},
-          pages={108860},
-          year={2024},
-          publisher={Elsevier}
-        }`
-  },
-  {
     authors: "Feng Xu, Mingjie Cai*, Qingguo Li, Haichao Wang, Hamido Fujita",
     title: "Shared neighbors rough set model and neighborhood classifiers",
     venue: "Expert Systems with Applications",
@@ -741,29 +693,6 @@ export const PUBLICATIONS = [
           journal={Expert Systems with Applications},
           volume={244},
           pages={122965},
-          year={2024},
-          publisher={Elsevier}
-        }`
- },
- {
-    authors: "Bin Yu, Ruihui Xu, Mingjie Cai*, Weiping Ding",
-    title: "A clustering method based on multi-positive-negative granularity and attenuation-diffusion pattern",
-    venue: "Information Fusion",
-    year: "2024",
-    date:"2023-11-07",
-    onlineDate:"2023-11-10",
-    doi: "10.1016/j.inffus.2023.102137",
-    opensource: false, 
-    volume: "103",
-    recivetime:"2023-04-23",
-    publishtime:"2023-11-07",
-    pages: "102137",
-    bib:`@article{yu2024clustering,
-          title={A clustering method based on multi-positive--negative granularity and attenuation-diffusion pattern},
-          author={Yu, Bin and Xu, Ruihui and Cai, Mingjie and Ding, Weiping},
-          journal={Information Fusion},
-          volume={103},
-          pages={102137},
           year={2024},
           publisher={Elsevier}
         }`

@@ -33,11 +33,8 @@ const EXPECTED_ONLINE_DATES = [
   ['10.1016/j.fss.2024.108993', '2024-04-30'],
   ['10.1007/s10489-024-05368-3', '2024-03-13'],
   ['10.1016/j.ijar.2024.109149', '2024-02-22'],
-  ['10.1109/TFUZZ.2024.3397808', '2024-05-07'],
   ['10.1016/j.topol.2024.108829', '2024-01-17'],
-  ['10.1016/j.fss.2024.108860', '2024-01-11'],
   ['10.1016/j.eswa.2023.122965', '2023-12-16'],
-  ['10.1016/j.inffus.2023.102137', '2023-11-10'],
   ['10.1016/j.asoc.2023.111066', '2023-11-18'],
   ['10.1016/j.ijar.2023.109075', '2023-10-31'],
   ['10.1109/TETCI.2023.3300303', '2023-08-11'],
@@ -202,7 +199,7 @@ test('renders the two newly requested IEEE early access publications', () => {
   assert.match(neuralNetworks, /Manyu Wang, Chaoqun Huang, Mingjie Cai\*/);
   assert.match(neuralNetworks, /GDSMVC: Gated disentanglement with structural and semantic constraints for deep multiview clustering/);
   assert.match(neuralNetworks, /IEEE Transactions on Neural Networks and Learning Systems/);
-  assert.match(neuralNetworks, /\(2026\) 1-12/);
+  assert.match(neuralNetworks, /\(2027\) 1-12/);
   assert.match(neuralNetworks, /Online: 2026-10-21/);
 
   const fuzzySystems = extractPublication(
@@ -236,7 +233,7 @@ test('renders the two attached publications with verified metadata', () => {
   assert.match(densityClustering, /Bin Yu\*, Mengyuan Jin, Mingjie Cai\*/);
   assert.match(densityClustering, /Density adaptive clustering via feature reconstructed information granules/);
   assert.match(densityClustering, /IEEE Transactions on Knowledge and Data Engineering/);
-  assert.match(densityClustering, /\(2026\) 1-14/);
+  assert.match(densityClustering, /\(2027\) 1-14/);
   assert.match(densityClustering, /Online: 2026-11-19/);
 });
 
@@ -320,14 +317,16 @@ test('sorts publication years descending and online dates descending within each
   }
 });
 
-test('shows the CBCG paper as a 2024 publication', () => {
+test('omits the three removed 2024 publications', () => {
   const html = renderToStaticMarkup(<App />);
-  const publication = extractPublication(
-    html,
-    '10.1109/TFUZZ.2024.3397808',
-  );
 
-  assert.match(publication, /32 \(2024\) 4388-4400/);
+  for (const doi of [
+    '10.1109/TFUZZ.2024.3397808',
+    '10.1016/j.fss.2024.108860',
+    '10.1016/j.inffus.2023.102137',
+  ]) {
+    assert.equal(html.indexOf(`data-publication-doi="${doi}"`), -1, `${doi} should be removed`);
+  }
 });
 
 test('renders the verified page ranges from the published papers', () => {
@@ -381,7 +380,6 @@ test('keeps corrected publication years aligned with their BibTeX years', async 
   assert.equal(typeof appModule.generateBib, 'function');
 
   for (const [doi, expectedYear] of [
-    ['10.1109/TFUZZ.2024.3397808', '2024'],
     ['10.1016/j.engappai.2023.106509', '2023'],
   ] as const) {
     const publication = appModule.PUBLICATIONS.find((item) => item.doi === doi);
