@@ -1024,7 +1024,7 @@ const PHD_STUDENTS: PhotoMember[] = [
     name: "Ruihui Xu",
     role: "PhD student",
     image: "/images/xuruihui.jpg",
-    profileUrl: "https://github.com/ruihuixucn",
+    profileUrl: "https://ruihuixucn.github.io/",
   },
   {
     name: "Liangzhou Chen",
@@ -1036,7 +1036,7 @@ const PHD_STUDENTS: PhotoMember[] = [
     name: "Chenxing Jia",
     role: "PhD student",
     image: "/images/jiachenxing.jpg",
-    profileUrl: "https://github.com/Jchenxing",
+    profileUrl: "https://jchenxing.github.io/",
   },
   {
     name: "Chutian Zhou",

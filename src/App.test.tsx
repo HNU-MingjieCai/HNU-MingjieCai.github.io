@@ -437,7 +437,9 @@ test('groups members into teachers, PhD students, master students, and alumni', 
   assert.match(phdStudents, /href="https:\/\/justinazhan\.github\.io\/"/);
   assert.match(phdStudents, /src="\/images\/qigongao\.jpg"/);
   assert.match(phdStudents, /href="https:\/\/tctyqga\.github\.io"/);
+  assert.match(phdStudents, /href="https:\/\/ruihuixucn\.github\.io\/"/);
   assert.match(phdStudents, /href="https:\/\/chenliangzhou0402\.github\.io\/"/);
+  assert.match(phdStudents, /href="https:\/\/jchenxing\.github\.io\/"/);
   assert.match(phdStudents, /src="\/images\/wangziran\.jpg"/);
   assert.match(phdStudents, /href="https:\/\/github\.com\/Ragnaros3"/);
   assert.match(phdStudents, /href="https:\/\/chutianzhou\.github\.io\/"/);
