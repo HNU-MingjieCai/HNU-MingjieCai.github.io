@@ -1012,7 +1012,7 @@ const PHD_STUDENTS: PhotoMember[] = [
     name: "Jiaxin Zhan",
     role: "PhD student",
     image: "/images/zhanjiaxin.jpg",
-    profileUrl: "https://github.com/JustinaZhan",
+    profileUrl: "https://justinazhan.github.io/",
   },
   {
     name: "Gongao Qi",
@@ -1030,7 +1030,7 @@ const PHD_STUDENTS: PhotoMember[] = [
     name: "Liangzhou Chen",
     role: "PhD student",
     image: "/images/chenliangzhou.jpg",
-    profileUrl: "https://github.com/ChenLiangZhou0402",
+    profileUrl: "https://chenliangzhou0402.github.io/",
   },
   {
     name: "Chenxing Jia",
